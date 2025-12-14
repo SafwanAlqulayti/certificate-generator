@@ -1,7 +1,12 @@
 self.__BUILD_MANIFEST = {
   "__rewrites": {
     "afterFiles": [],
-    "beforeFiles": [],
+    "beforeFiles": [
+      {
+        "source": "/certificate-generator//_next/:path+",
+        "destination": "/certificate-generator/_next/:path+"
+      }
+    ],
     "fallback": []
   },
   "sortedPages": [
