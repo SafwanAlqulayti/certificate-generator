@@ -1,14 +1,19 @@
 {
   "name": "certificate-generator",
+  "homepage": "https://safwanalqulayti.github.io/certificate-generator",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "export": "next export",
+  "predeploy": "npm run build",
+  "deploy": "gh-pages -d out",
     "lint": "eslint"
   },
   "dependencies": {
+    "jspdf": "^3.0.4",
     "next": "16.0.10",
     "react": "19.2.1",
     "react-dom": "19.2.1"
@@ -20,6 +25,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.0.10",
+    "gh-pages": "^6.3.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

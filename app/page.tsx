@@ -1,65 +1,56 @@
-import Image from "next/image";
+'use client';
+import { useState } from 'react';
+import jsPDF from 'jspdf';
 
 export default function Home() {
+  const [name, setName] = useState('');
+  const [course, setCourse] = useState('');
+  const [date, setDate] = useState('');
+  const [instructor, setInstructor] = useState('');
+
+  const generatePDF = () => {
+    const doc = new jsPDF({
+      orientation: 'landscape',
+      unit: 'pt',
+      format: 'a4',
+    });
+
+    // Add background (optional)
+    doc.setFillColor(255, 255, 204);
+    doc.rect(0, 0, 842, 595, 'F'); // A4 Landscape
+
+    // Title
+    doc.setFontSize(30);
+    doc.text('Certificate of Completion', 421, 100, { align: 'center' });
+
+    // Recipient
+    doc.setFontSize(22);
+    doc.text(`This is to certify that`, 421, 200, { align: 'center' });
+    doc.setFontSize(28);
+    doc.text(name || '________', 421, 250, { align: 'center' });
+
+    // Course
+    doc.setFontSize(22);
+    doc.text(`has successfully completed the course`, 421, 300, { align: 'center' });
+    doc.setFontSize(28);
+    doc.text(course || '________', 421, 350, { align: 'center' });
+
+    // Date & Instructor
+    doc.setFontSize(18);
+    doc.text(`Date: ${date || '________'}`, 150, 500);
+    doc.text(`Instructor: ${instructor || '________'}`, 600, 500);
+
+    doc.save(`${name || 'certificate'}.pdf`);
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div style={{ textAlign: 'center', marginTop: '50px' }}>
+      <h1>Certificate Generator</h1>
+      <input placeholder="Name" value={name} onChange={e => setName(e.target.value)} /><br /><br />
+      <input placeholder="Course" value={course} onChange={e => setCourse(e.target.value)} /><br /><br />
+      <input placeholder="Date" value={date} onChange={e => setDate(e.target.value)} /><br /><br />
+      <input placeholder="Instructor" value={instructor} onChange={e => setInstructor(e.target.value)} /><br /><br />
+      <button onClick={generatePDF}>Generate Certificate</button>
     </div>
   );
 }
